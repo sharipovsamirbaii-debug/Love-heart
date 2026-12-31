@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241323">
+<title>Для тебя ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#54223d,#211326 70%);color:#ffe5ef;font-family:system-ui,-apple-system,sans-serif}
+main{width:min(96vw,700px);padding:24px 12px;text-align:center}
+h1{font-size:clamp(22px,5vw,32px);margin:0 0 8px}
+p{color:#e9b7cd;margin:8px 0 16px}
+svg{width:100%;max-width:590px;height:auto;overflow:visible;filter:drop-shadow(0 0 8px #ff5795)}
+.hearttext{fill:#ffb4cf;font:600 13px ui-monospace,monospace;letter-spacing:.1px}
+.outline{fill:none;stroke:#ff70a8;stroke-width:2.5}
+button{border:0;border-radius:999px;padding:13px 24px;background:#ff78aa;color:#351326;font-weight:700;font-size:16px;cursor:pointer}
+#heart{transform-origin:50% 50%}
+#heart.beat{animation:beat .75s ease-in-out 3}
+@keyframes beat{50%{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){#heart.beat{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Для тебя ❤️</h1>
+<p>Одно сердце — на многих языках</p>
+<svg viewBox="0 0 600 530" role="img" aria-label="Сердце, заполненное фразой я тебя люблю на разных языках">
+<defs><clipPath id="clip"><path d="M300 490 C270 460 55 300 55 165 C55 75 115 28 190 28 C245 28 280 62 300 105 C320 62 355 28 410 28 C485 28 545 75 545 165 C545 300 330 460 300 490Z"/></clipPath></defs>
+<g id="heart"><g id="rows" clip-path="url(#clip)" class="hearttext"></g><path class="outline" d="M300 490 C270 460 55 300 55 165 C55 75 115 28 190 28 C245 28 280 62 300 105 C320 62 355 28 410 28 C485 28 545 75 545 165 C545 300 330 460 300 490Z"/></g>
+</svg>
+<button id="pulse" type="button">Пульс ❤️</button>
+<p id="msg" aria-live="polite">Я тебя люблю · I love you · Te amo</p>
+</main>
+<script>
+(()=>{const phrases=["Я ТЕБЯ ЛЮБЛЮ","I LOVE YOU","TE AMO","JE T’AIME","ICH LIEBE DICH","TI AMO","愛してる","사랑해","EU TE AMO","Я ТЕБЕ КОХАЮ","Σ’ ΑΓΑΠΩ","أحبك","SENI SEVIYORUM"];const rows=document.getElementById("rows");for(let r=0;r<24;r++){const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x","-8");t.setAttribute("y",String(62+r*18));t.textContent=Array.from({length:8},(_,i)=>phrases[(r*5+i*3)%phrases.length]).join("   ");rows.appendChild(t)}document.getElementById("pulse").addEventListener("click",()=>{const h=document.getElementById("heart");h.classList.remove("beat");void h.getBoundingClientRect();h.classList.add("beat");document.getElementById("msg").textContent="Это сердце — для тебя ❤️"})})();
+</script>
+</body>
+</html>
